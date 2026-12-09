@@ -1,0 +1,34 @@
+const Order=require("../models/Order");
+const User=require("../models/user.model");
+const Product=require("../models/productModel");
+
+const getAdminStats= async (req,res)=>{
+    try{
+        const [totalUsers, totalOrders, totalProducts, revenue] = await Promise.all([
+            User.countDocuments(),
+            Order.countDocuments(),
+            Product.countDocuments(),
+            Order.aggregate([
+                {
+                    $group: {
+                        _id: null,
+                        total: { $sum: "$totalAmount" }
+                    }
+                }
+            ])
+        ]);
+
+        const totalRevenue = revenue.length > 0 ? revenue[0].total : 0;
+
+        return res.status(200).json({
+            totalUsers,
+            totalOrders,
+            totalProducts,
+            totalRevenue
+        });
+    } catch (err) {
+        return res.status(500).json({ message: err.message });
+    }
+};
+
+module.exports = { getAdminStats };
