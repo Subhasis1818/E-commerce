@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useAuth } from '../context/AuthContext'
 
 const ProductCart = ({ product, onAddToCart }) => {
   const [detailsOpen, setDetailsOpen] = useState(false)
+  const { user } = useAuth()
   const isOutOfStock = product.stock <= 0
 
   return (
@@ -35,15 +37,24 @@ const ProductCart = ({ product, onAddToCart }) => {
         >
           View details
         </button>
-        {onAddToCart && (
-          <button
-            type="button"
-            onClick={() => onAddToCart(product)}
-            disabled={isOutOfStock}
-            className="w-full bg-[#f5f0e8] px-4 py-3 text-xs uppercase tracking-[0.16em] text-[#3b0d1e] transition-colors hover:bg-[#e5dcd5] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            Add to cart
-          </button>
+        {onAddToCart && user && (
+          isOutOfStock ? (
+            <button
+              type="button"
+              disabled
+              className="w-full cursor-not-allowed bg-[#f5f0e8]/50 px-4 py-3 text-xs uppercase tracking-[0.16em] text-[#f5f0e8]/60"
+            >
+              Out of stock
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onAddToCart(product)}
+              className="w-full bg-[#f5f0e8] px-4 py-3 text-xs uppercase tracking-[0.16em] text-[#3b0d1e] transition-colors hover:bg-[#e5dcd5]"
+            >
+              Add to cart
+            </button>
+          )
         )}
       </div>
       {detailsOpen && (

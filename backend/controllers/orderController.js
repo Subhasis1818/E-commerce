@@ -31,7 +31,10 @@ const createOrder = async (req, res) => {
 
 const getOrders = async (req, res) => {
     try {
-        const orders = await Order.find({});
+        const orders = await Order.find({})
+            .populate("user", "name email")
+            .populate("items.productId", "name price imageUrls category")
+            .sort({ createdAt: -1, _id: -1 });
         return res.status(200).json(orders);
     } catch (err) {
         return res.status(500).json({ message: err.message });
@@ -68,7 +71,9 @@ const updateOrder = async (req, res) => {
             req.params.id,
             { status: req.body.status },
             { new: true, runValidators: true }
-        );
+        )
+            .populate("user", "name email")
+            .populate("items.productId", "name price imageUrls category");
         if (!order) {
             return res.status(404).json({ message: "Order not found" });
         }

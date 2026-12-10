@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSelector } from 'react-redux'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext'
 
@@ -12,6 +13,9 @@ const defaultLinks = [
 const NavBar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const { user, isAdmin, logout } = useAuth()
+  const cartItemCount = useSelector((state) =>
+    state.cart.items.reduce((count, item) => count + item.quantity, 0),
+  )
   const navigate = useNavigate()
 
   const links = isAdmin
@@ -59,6 +63,13 @@ const NavBar = () => {
               <span className="text-[0.72rem] uppercase tracking-[0.13em] text-[#d8c9c1]">
                 {user.name}
               </span>
+              <Link
+                to="/cart"
+                aria-label={`Cart, ${cartItemCount} items`}
+                className="border border-[#d8c9c1]/60 px-5 py-3 text-[0.72rem] uppercase tracking-[0.16em] transition-colors hover:bg-[#f5f0e8] hover:text-[#3b0d1e]"
+              >
+                Cart <span className="ml-1">({cartItemCount})</span>
+              </Link>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -127,18 +138,28 @@ const NavBar = () => {
             </Link>
           ))}
           {user ? (
-            <div className="flex items-center justify-between pt-4">
-              <span className="text-xs uppercase tracking-[0.14em] text-[#d8c9c1]">
-                {user.name}
-              </span>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="cursor-pointer border border-[#d8c9c1]/60 px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#f5f0e8] transition-colors hover:bg-[#f5f0e8] hover:text-[#3b0d1e]"
+            <>
+              <Link
+                to="/cart"
+                onClick={() => setMenuOpen(false)}
+                aria-label={`Cart, ${cartItemCount} items`}
+                className="block border-b border-[#f5f0e8]/10 py-4 text-xs uppercase tracking-[0.16em] text-[#e5dcd5]/90"
               >
-                Logout
-              </button>
-            </div>
+                Cart ({cartItemCount})
+              </Link>
+              <div className="flex items-center justify-between pt-4">
+                <span className="text-xs uppercase tracking-[0.14em] text-[#d8c9c1]">
+                  {user.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="cursor-pointer border border-[#d8c9c1]/60 px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#f5f0e8] transition-colors hover:bg-[#f5f0e8] hover:text-[#3b0d1e]"
+                >
+                  Logout
+                </button>
+              </div>
+            </>
           ) : (
             <Link
               to="/login"

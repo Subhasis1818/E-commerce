@@ -5,9 +5,20 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import AdminDashboard from './admin/AdminDashboard'
 import NavBar from './components/NavBar'
+import Shop from './pages/Shop'
+import Cart from './pages/Cart'
 import Footer from './components/Footer'
-import ProductCart from './components/ProductCart'
 import { useAuth } from './context/AuthContext'
+
+const ProtectedRoute = ({ children }) => {
+  const { user } = useAuth()
+
+  if (!user) {
+    return <Navigate to="/login" replace />
+  }
+
+  return children
+}
 
 const AdminRoute = ({ children }) => {
   const { user, isAdmin } = useAuth()
@@ -29,7 +40,15 @@ const App = () => {
       <NavBar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<ProductCart />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route
+          path="/cart"
+          element={
+            <ProtectedRoute>
+              <Cart />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route

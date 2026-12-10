@@ -56,10 +56,10 @@ const orderSchema=new mongoose.Schema({
     ,
     status:{
         type:String,
-        enum:["pending","shipped","delivered"],
-        default:"pending"
+        enum:["pending","order received","shipped","delivered"],
+        default:"order received"
     }
-});
+},{timestamps:true});
 
 
 module.exports=mongoose.model("Order",orderSchema);
