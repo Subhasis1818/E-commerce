@@ -15,7 +15,16 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(getStoredUser)
 
   const login = (userData) => {
-    const nextUser = userData?.user ?? userData ?? null
+    const rawUser = userData?.user ?? userData ?? null
+    const nextUser = rawUser
+      ? {
+          ...rawUser,
+          role:
+            typeof rawUser.role === 'string'
+              ? rawUser.role.trim().toLowerCase()
+              : rawUser.role,
+        }
+      : null
     setUser(nextUser)
     if (nextUser) {
       localStorage.setItem('user', JSON.stringify(nextUser))
@@ -29,7 +38,9 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('user')
   }
 
-  const isAdmin = user?.role === 'admin'
+  const isAdmin =
+    typeof user?.role === 'string' &&
+    user.role.trim().toLowerCase() === 'admin'
 
   return (
     <AuthContext.Provider value={{ user, isAdmin, login, logout }}>

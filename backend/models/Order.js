@@ -9,9 +9,17 @@ const orderSchema=new mongoose.Schema({
     items:[
         {
             productId:{
-                type:mongoose.Schema.Types.ObjectId,
-                ref:"Product",
+                type:String,
                 required:true
+            },
+            name:{
+                type:String
+            },
+            image:{
+                type:String
+            },
+            category:{
+                type:String
             },
             quantity:{
                 type:Number,

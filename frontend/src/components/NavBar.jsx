@@ -6,9 +6,11 @@ import { useAuth } from '../context/AuthContext'
 const defaultLinks = [
   { label: 'Home', to: '/' },
   { label: 'Shop', to: '/shop' },
-  { label: 'Collections', to: '/collections' },
   { label: 'Our story', to: '/about' },
 ]
+
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009fb7]'
 
 const NavBar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -29,18 +31,18 @@ const NavBar = () => {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#f5f0e8]/20 bg-[#3b0d1e] text-[#f5f0e8]">
+    <header className="sticky top-0 z-50 border-b border-[#e6e6ea] bg-white text-[#0b132b]">
       <div className="mx-auto flex h-[78px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link
           to="/"
-          className="flex flex-col leading-none"
+          className={`flex flex-col leading-none ${focusRing}`}
           aria-label="Ecommerce home"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="font-serif text-[1.8rem] italic tracking-tight">
+          <span className="text-[1.75rem] font-black uppercase tracking-tight text-[#0b132b]">
             Ecommerce
           </span>
-          <span className="mt-1 pl-1 text-[0.58rem] uppercase tracking-[0.34em] text-[#d8c9c1]">
+          <span className="mt-1 pl-1 text-[0.58rem] font-medium uppercase tracking-[0.34em] text-[#007688]">
             Get what you want
           </span>
         </Link>
@@ -50,7 +52,11 @@ const NavBar = () => {
             <Link
               key={label}
               to={to}
-              className="text-[0.78rem] uppercase tracking-[0.13em] text-[#e5dcd5]/85 transition-colors hover:text-[#f5f0e8]"
+              className={`text-[0.78rem] uppercase tracking-[0.13em] transition-colors ${focusRing} ${
+                to === '/admin'
+                  ? 'bg-[#fed766] px-2.5 py-1 font-semibold text-[#0b132b] hover:bg-[#fe4a49]'
+                  : 'text-[#3b4664] hover:text-[#007688]'
+              }`}
             >
               {label}
             </Link>
@@ -60,20 +66,20 @@ const NavBar = () => {
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
             <>
-              <span className="text-[0.72rem] uppercase tracking-[0.13em] text-[#d8c9c1]">
+              <span className="text-[0.72rem] uppercase tracking-[0.13em] text-[#3b4664]">
                 {user.name}
               </span>
               <Link
                 to="/cart"
                 aria-label={`Cart, ${cartItemCount} items`}
-                className="border border-[#d8c9c1]/60 px-5 py-3 text-[0.72rem] uppercase tracking-[0.16em] transition-colors hover:bg-[#f5f0e8] hover:text-[#3b0d1e]"
+                className={`border border-[#009fb7] px-5 py-3 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[#0b132b] transition-colors hover:bg-[#009fb7] hover:text-[#0b132b] ${focusRing}`}
               >
-                Cart <span className="ml-1">({cartItemCount})</span>
+                Cart <span className="ml-1 font-semibold text-[#007688]">({cartItemCount})</span>
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="cursor-pointer border border-[#d8c9c1]/60 px-5 py-3 text-[0.72rem] uppercase tracking-[0.16em] transition-colors hover:bg-[#f5f0e8] hover:text-[#3b0d1e]"
+                className={`cursor-pointer border border-[#fe4a49] px-5 py-3 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[#0b132b] transition-colors hover:bg-[#fe4a49] ${focusRing}`}
               >
                 Logout
               </button>
@@ -82,13 +88,13 @@ const NavBar = () => {
             <>
               <Link
                 to="/login"
-                className="px-4 py-3 text-[0.72rem] uppercase tracking-[0.16em] text-[#e5dcd5]/85 transition-colors hover:text-[#f5f0e8]"
+                className={`px-4 py-3 text-[0.72rem] uppercase tracking-[0.16em] text-[#3b4664] transition-colors hover:text-[#007688] ${focusRing}`}
               >
                 Login
               </Link>
               <Link
                 to="/shop"
-                className="border border-[#d8c9c1]/60 px-5 py-3 text-[0.72rem] uppercase tracking-[0.16em] transition-colors hover:bg-[#f5f0e8] hover:text-[#3b0d1e]"
+                className={`bg-[#fe4a49] px-5 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#0b132b] transition-colors hover:bg-[#fed766] ${focusRing}`}
               >
                 Shop now
               </Link>
@@ -98,7 +104,7 @@ const NavBar = () => {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center border border-[#d8c9c1]/45 text-[#f5f0e8] md:hidden"
+          className={`inline-flex h-10 w-10 items-center justify-center border border-[#009fb7] text-[#0b132b] hover:bg-[#009fb7] md:hidden ${focusRing}`}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -125,14 +131,18 @@ const NavBar = () => {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-[#f5f0e8]/20 px-5 pb-5 pt-2 md:hidden"
+          className="border-t border-[#e6e6ea] bg-[#f4f4f8] px-5 pb-5 pt-2 md:hidden"
         >
           {links.map(({ label, to }) => (
             <Link
               key={label}
               to={to}
               onClick={() => setMenuOpen(false)}
-              className="block border-b border-[#f5f0e8]/10 py-4 text-xs uppercase tracking-[0.16em] text-[#e5dcd5]/90"
+              className={`block border-b border-[#e6e6ea] py-4 text-xs uppercase tracking-[0.16em] ${focusRing} ${
+                to === '/admin'
+                  ? 'font-semibold text-[#007688]'
+                  : 'text-[#3b4664] hover:text-[#0b132b]'
+              }`}
             >
               {label}
             </Link>
@@ -143,18 +153,18 @@ const NavBar = () => {
                 to="/cart"
                 onClick={() => setMenuOpen(false)}
                 aria-label={`Cart, ${cartItemCount} items`}
-                className="block border-b border-[#f5f0e8]/10 py-4 text-xs uppercase tracking-[0.16em] text-[#e5dcd5]/90"
+                className={`block border-b border-[#e6e6ea] py-4 text-xs uppercase tracking-[0.16em] text-[#3b4664] hover:text-[#0b132b] ${focusRing}`}
               >
                 Cart ({cartItemCount})
               </Link>
               <div className="flex items-center justify-between pt-4">
-                <span className="text-xs uppercase tracking-[0.14em] text-[#d8c9c1]">
+                <span className="text-xs uppercase tracking-[0.14em] text-[#3b4664]">
                   {user.name}
                 </span>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="cursor-pointer border border-[#d8c9c1]/60 px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#f5f0e8] transition-colors hover:bg-[#f5f0e8] hover:text-[#3b0d1e]"
+                  className={`cursor-pointer border border-[#fe4a49] px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#0b132b] transition-colors hover:bg-[#fe4a49] ${focusRing}`}
                 >
                   Logout
                 </button>
@@ -164,7 +174,7 @@ const NavBar = () => {
             <Link
               to="/login"
               onClick={() => setMenuOpen(false)}
-              className="block py-4 text-xs uppercase tracking-[0.16em] text-[#e5dcd5]/90"
+              className={`block py-4 text-xs font-medium uppercase tracking-[0.16em] text-[#007688] ${focusRing}`}
             >
               Login
             </Link>

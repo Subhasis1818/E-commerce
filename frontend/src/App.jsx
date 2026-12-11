@@ -1,6 +1,7 @@
 import React from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import Home from './pages/Home'
+import Story from './pages/Story'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import AdminDashboard from './admin/AdminDashboard'
@@ -41,6 +42,8 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/about" element={<Story />} />
+        <Route path="/story" element={<Story />} />
         <Route
           path="/cart"
           element={

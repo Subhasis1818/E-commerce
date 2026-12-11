@@ -4,6 +4,9 @@ import { useAuth } from '../context/AuthContext'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
+const focusRing =
+  'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009fb7]'
+
 const Login = () => {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -31,7 +34,11 @@ const Login = () => {
       }
 
       login(data.user)
-      navigate(data.user?.role === 'admin' ? '/admin' : '/')
+      const role =
+        typeof data.user?.role === 'string'
+          ? data.user.role.trim().toLowerCase()
+          : data.user?.role
+      navigate(role === 'admin' ? '/admin' : '/')
     } catch {
       setError('Unable to reach server. Please try again.')
     } finally {
@@ -40,19 +47,19 @@ const Login = () => {
   }
 
   return (
-    <main className="bg-[#3b0d1e] px-5 py-16 text-[#f5f0e8] sm:px-8">
-      <div className="mx-auto max-w-md border border-[#f5f0e8]/20 p-8">
-        <p className="text-[0.7rem] uppercase tracking-[0.34em] text-[#d8c9c1]">
+    <main className="bg-white px-5 py-16 text-[#0b132b] sm:px-8">
+      <div className="mx-auto max-w-md border border-[#e6e6ea] border-t-4 border-t-[#009fb7] bg-[#f4f4f8] p-8 text-[#0b132b]">
+        <p className="text-[0.7rem] font-medium uppercase tracking-[0.34em] text-[#007688]">
           Welcome back
         </p>
-        <h1 className="mt-2 font-serif text-3xl italic tracking-tight">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight">
           Sign in
         </h1>
 
         {error && (
           <p
             role="alert"
-            className="mt-5 border border-red-300/40 bg-red-950/40 px-4 py-3 text-sm text-red-200"
+            className="mt-5 border border-[#fe4a49] bg-[#fe4a49]/15 px-4 py-3 text-sm text-[#0b132b]"
           >
             {error}
           </p>
@@ -62,7 +69,7 @@ const Login = () => {
           <div>
             <label
               htmlFor="login-email"
-              className="block text-[0.72rem] uppercase tracking-[0.14em] text-[#d8c9c1]"
+              className="block text-[0.72rem] uppercase tracking-[0.14em] text-[#3b4664]"
             >
               Email
             </label>
@@ -72,7 +79,7 @@ const Login = () => {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="mt-2 w-full border border-[#f5f0e8]/30 bg-transparent px-4 py-3 text-sm text-[#f5f0e8] outline-none focus:border-[#f5f0e8]"
+              className={`mt-2 w-full border border-[#8b92a6] bg-white px-4 py-3 text-sm text-[#0b132b] placeholder:text-[#3b4664]/60 focus:border-[#009fb7] ${focusRing}`}
               placeholder="you@example.com"
             />
           </div>
@@ -80,7 +87,7 @@ const Login = () => {
           <div>
             <label
               htmlFor="login-password"
-              className="block text-[0.72rem] uppercase tracking-[0.14em] text-[#d8c9c1]"
+              className="block text-[0.72rem] uppercase tracking-[0.14em] text-[#3b4664]"
             >
               Password
             </label>
@@ -90,7 +97,7 @@ const Login = () => {
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="mt-2 w-full border border-[#f5f0e8]/30 bg-transparent px-4 py-3 text-sm text-[#f5f0e8] outline-none focus:border-[#f5f0e8]"
+              className={`mt-2 w-full border border-[#8b92a6] bg-white px-4 py-3 text-sm text-[#0b132b] placeholder:text-[#3b4664]/60 focus:border-[#009fb7] ${focusRing}`}
               placeholder="••••••••"
             />
           </div>
@@ -98,15 +105,15 @@ const Login = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full cursor-pointer bg-[#f5f0e8] px-6 py-3 text-[0.72rem] uppercase tracking-[0.16em] text-[#3b0d1e] transition-colors hover:bg-[#e5dcd5] disabled:cursor-not-allowed disabled:opacity-60"
+            className={`w-full cursor-pointer bg-[#fe4a49] px-6 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#0b132b] transition-colors hover:bg-[#fed766] disabled:cursor-not-allowed disabled:opacity-60 ${focusRing}`}
           >
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
         </form>
 
-        <p className="mt-6 text-xs text-[#d8c9c1]">
+        <p className="mt-6 text-xs text-[#3b4664]">
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="underline hover:text-[#f5f0e8]">
+          <Link to="/register" className={`font-medium text-[#007688] underline hover:text-[#0b132b] ${focusRing}`}>
             Create one
           </Link>
         </p>
